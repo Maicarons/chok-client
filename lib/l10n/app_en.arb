@@ -1,0 +1,56 @@
+{
+  "@@locale": "en",
+  "app_name": "CHOKAPP",
+  "@app_name": {
+    "description": "Application name"
+  },
+  "hot_apps": "Hot Apps",
+  "@hot_apps": {
+    "description": "Section header for hot/trending apps"
+  },
+  "latest_apps": "Latest Apps",
+  "@latest_apps": {
+    "description": "Section header for latest apps"
+  },
+  "recommended": "Recommended",
+  "collections": "Collections",
+  "ranking": "Ranking",
+  "settings": "Settings",
+  "download": "Download",
+  "report_issue": "Report Issue",
+  "view_details": "View Details",
+  "search": "Search",
+  "no_data": "No data available",
+  "loading": "Loading...",
+  "most_downloaded": "Most Downloaded",
+  "@most_downloaded": {
+    "description": "Ranking tab: sort by download count"
+  },
+  "most_viewed": "Most Viewed",
+  "@most_viewed": {
+    "description": "Ranking tab: sort by view count"
+  },
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+  "all_time": "All Time",
+  "website": "Website",
+  "license": "License",
+  "categories": "Categories",
+  "platforms": "Platforms",
+  "screenshots": "Screenshots",
+  "description": "Description",
+  "version": "Version",
+  "tags": "Tags",
+  "info": "Information",
+  "actions": "Actions",
+  "issue_title": "Issue Title",
+  "issue_description": "Describe the issue...",
+  "submit": "Submit",
+  "cancel": "Cancel",
+  "language": "Language",
+  "about": "About",
+  "data_sync": "Data Sync",
+  "cache_clear": "Clear Cache",
+  "retry": "Retry",
+  "error_loading": "Error loading data"
+}
