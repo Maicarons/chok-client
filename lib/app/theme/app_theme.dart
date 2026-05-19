@@ -1,14 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AppTheme {
-  static const Color primaryColor = Color(0xFF6750A4);
-  static const Color secondaryColor = Color(0xFF625B71);
+  AppTheme._();
 
-  static ThemeData get lightTheme {
+  static const Map<String, Color> accentColors = {
+    'purple': Color(0xFF6750A4),
+    'blue': Color(0xFF1565C0),
+    'teal': Color(0xFF00796B),
+    'rose': Color(0xFFC62856),
+    'amber': Color(0xFFE65100),
+    'indigo': Color(0xFF283593),
+    'green': Color(0xFF2E7D32),
+    'cyan': Color(0xFF00838F),
+  };
+
+  static const String _defaultAccent = 'purple';
+
+  static final Rx<ThemeMode> _themeMode = ThemeMode.system.obs;
+  static final RxString _accentColor = _defaultAccent.obs;
+
+  static ThemeMode get currentThemeMode => _themeMode.value;
+  static String get currentAccentColor => _accentColor.value;
+
+  static Color get seedColor =>
+      accentColors[_accentColor.value] ?? accentColors[_defaultAccent]!;
+
+  static void setThemeMode(ThemeMode mode) {
+    _themeMode.value = mode;
+    Get.changeThemeMode(mode);
+  }
+
+  static void setAccentColor(String colorName) {
+    if (!accentColors.containsKey(colorName)) return;
+    _accentColor.value = colorName;
+    Get.forceAppUpdate();
+  }
+
+  static ThemeData get lightTheme => _buildTheme(Brightness.light);
+  static ThemeData get darkTheme => _buildTheme(Brightness.dark);
+
+  static ThemeData _buildTheme(Brightness brightness) {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: primaryColor,
-      brightness: Brightness.light,
+      seedColor: seedColor,
+      brightness: brightness,
     );
+
+    final isDark = brightness == Brightness.dark;
 
     return ThemeData(
       useMaterial3: true,
@@ -26,21 +64,38 @@ class AppTheme {
         ),
       ),
       cardTheme: CardThemeData(
-        elevation: 0,
+        elevation: isDark ? 0 : 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colorScheme.outlineVariant.withAlpha(77)),
+          side: BorderSide(
+            color: isDark
+                ? colorScheme.outlineVariant.withAlpha(40)
+                : colorScheme.outlineVariant.withAlpha(77),
+          ),
         ),
         clipBehavior: Clip.antiAlias,
+        color: isDark ? colorScheme.surfaceContainerLow : null,
       ),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        elevation: isDark ? 0 : 3,
+        backgroundColor: isDark ? colorScheme.surface : null,
+        indicatorColor: colorScheme.secondaryContainer,
+        surfaceTintColor: Colors.transparent,
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: isDark ? colorScheme.surfaceContainerLow : null,
+        indicatorColor: colorScheme.secondaryContainer,
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colorScheme.surfaceContainerHighest.withAlpha(128),
+        fillColor: isDark
+            ? colorScheme.surfaceContainerHighest.withAlpha(80)
+            : colorScheme.surfaceContainerHighest.withAlpha(128),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
@@ -56,46 +111,22 @@ class AppTheme {
           ),
         ),
       ),
-    );
-  }
-
-  static ThemeData get darkTheme {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: primaryColor,
-      brightness: Brightness.dark,
-    );
-
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: colorScheme.surface,
-      appBarTheme: AppBarTheme(
-        centerTitle: false,
-        elevation: 0,
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
-        titleTextStyle: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w600,
-          color: colorScheme.onSurface,
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       ),
-      cardTheme: CardThemeData(
-        elevation: 0,
+      dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colorScheme.outlineVariant.withAlpha(77)),
+          borderRadius: BorderRadius.circular(20),
         ),
-        clipBehavior: Clip.antiAlias,
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        border: OutlineInputBorder(
+      popupMenuTheme: PopupMenuThemeData(
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
     );
   }

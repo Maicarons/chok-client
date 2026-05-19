@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'app/bindings/app_bindings.dart';
 import 'app/controllers/navigation_controller.dart';
@@ -16,17 +17,24 @@ class CHOKApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localeService = Get.put(LocaleService(), permanent: true);
+
     return GetMaterialApp(
       title: 'CHOKAPP',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
+      themeMode: AppTheme.currentThemeMode,
 
       // Localization
       translations: AppTranslations(),
-      locale: const Locale('en'),
+      locale: _toLocale(localeService.currentLocale.value),
       fallbackLocale: const Locale('en'),
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       supportedLocales: const [
         Locale('en'),
         Locale('zh', 'CN'),
@@ -41,8 +49,8 @@ class CHOKApp extends StatelessWidget {
       initialRoute: AppRoutes.home,
       getPages: AppRoutes.pages,
       routingCallback: (routing) {
-        if (routing?.current != null) {
-          final route = routing!.current!;
+        final route = routing?.current;
+        if (route != null) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             Get.find<NavigationController>().currentRoute.value = route;
           });
@@ -54,6 +62,19 @@ class CHOKApp extends StatelessWidget {
         return _AppShell(child: child!);
       },
     );
+  }
+
+  Locale _toLocale(String code) {
+    switch (code) {
+      case 'zh_CN':
+        return const Locale('zh', 'CN');
+      case 'zh_TW':
+        return const Locale('zh', 'TW');
+      case 'ja':
+        return const Locale('ja');
+      default:
+        return const Locale('en');
+    }
   }
 }
 
@@ -74,9 +95,24 @@ class _AppShell extends StatelessWidget {
       if (isDesktop) {
         return Row(
           children: [
-            if (!isDetailPage) AppRoutes.desktopRail(),
+            if (!isDetailPage)
+              SizedBox(
+                width: 88,
+                child: HeroControllerScope.none(
+                  child: Navigator(
+                    onGenerateRoute: (_) => MaterialPageRoute(
+                      builder: (_) => AppRoutes.desktopRail(),
+                    ),
+                  ),
+                ),
+              ),
             const VerticalDivider(width: 1),
-            Expanded(child: child),
+            Expanded(
+              child: Material(
+                type: MaterialType.transparency,
+                child: child,
+              ),
+            ),
           ],
         );
       }
@@ -84,7 +120,14 @@ class _AppShell extends StatelessWidget {
       return Column(
         children: [
           Expanded(child: child),
-          if (!isDetailPage) AppRoutes.mobileShell(),
+          if (!isDetailPage)
+            HeroControllerScope.none(
+              child: Navigator(
+                onGenerateRoute: (_) => MaterialPageRoute(
+                  builder: (_) => AppRoutes.mobileShell(),
+                ),
+              ),
+            ),
         ],
       );
     });

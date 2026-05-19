@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,6 +11,26 @@ class LocaleService extends GetxService {
   ];
 
   Rx<String> currentLocale = 'en'.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    currentLocale.value = _detectSystemLocale();
+  }
+
+  String _detectSystemLocale() {
+    final systemLocale = ui.PlatformDispatcher.instance.locale;
+    final fullCode = '${systemLocale.languageCode}_${systemLocale.countryCode}';
+
+    const exactMatches = ['zh_CN', 'zh_TW'];
+    if (exactMatches.contains(fullCode)) return fullCode;
+
+    final langMatch = supportedLocales
+        .where((l) => l['code']!.startsWith(systemLocale.languageCode));
+    if (langMatch.isNotEmpty) return langMatch.first['code']!;
+
+    return 'en';
+  }
 
   void setLocale(String localeCode) {
     currentLocale.value = localeCode;
@@ -67,6 +88,11 @@ class AppTranslations extends Translations {
           'submit': 'Submit',
           'cancel': 'Cancel',
           'language': 'Language',
+          'theme': 'Theme',
+          'theme_light': 'Light',
+          'theme_dark': 'Dark',
+          'theme_system': 'System',
+          'accent_color': 'Accent Color',
           'about': 'About',
           'data_sync': 'Data Sync',
           'cache_clear': 'Clear Cache',
@@ -107,6 +133,11 @@ class AppTranslations extends Translations {
           'submit': '提交',
           'cancel': '取消',
           'language': '语言',
+          'theme': '主题',
+          'theme_light': '浅色',
+          'theme_dark': '深色',
+          'theme_system': '跟随系统',
+          'accent_color': '主题色',
           'about': '关于',
           'data_sync': '数据同步',
           'cache_clear': '清除缓存',
@@ -147,6 +178,11 @@ class AppTranslations extends Translations {
           'submit': '提交',
           'cancel': '取消',
           'language': '語言',
+          'theme': '主題',
+          'theme_light': '淺色',
+          'theme_dark': '深色',
+          'theme_system': '跟隨系統',
+          'accent_color': '主題色',
           'about': '關於',
           'data_sync': '資料同步',
           'cache_clear': '清除快取',
@@ -187,6 +223,11 @@ class AppTranslations extends Translations {
           'submit': '送信',
           'cancel': 'キャンセル',
           'language': '言語',
+          'theme': 'テーマ',
+          'theme_light': 'ライト',
+          'theme_dark': 'ダーク',
+          'theme_system': 'システム',
+          'accent_color': 'アクセントカラー',
           'about': 'について',
           'data_sync': 'データ同期',
           'cache_clear': 'キャッシュクリア',

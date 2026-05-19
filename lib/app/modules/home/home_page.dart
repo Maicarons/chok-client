@@ -243,25 +243,28 @@ class _SearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return TextField(
-      decoration: InputDecoration(
-        hintText: 'search'.tr,
-        prefixIcon: const Icon(Icons.search),
-        suffixIcon: const Icon(Icons.keyboard_arrow_right),
-        filled: true,
-        fillColor: theme.colorScheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(28),
-          borderSide: BorderSide.none,
+    return Material(
+      color: Colors.transparent,
+      child: TextField(
+        decoration: InputDecoration(
+          hintText: 'search'.tr,
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: const Icon(Icons.keyboard_arrow_right),
+          filled: true,
+          fillColor: theme.colorScheme.surfaceContainerHighest,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(28),
+            borderSide: BorderSide.none,
+          ),
         ),
+        readOnly: true,
+        onTap: () {
+          showSearch(
+            context: context,
+            delegate: _AppSearchDelegate(),
+          );
+        },
       ),
-      readOnly: true,
-      onTap: () {
-        showSearch(
-          context: context,
-          delegate: _AppSearchDelegate(),
-        );
-      },
     );
   }
 }

@@ -33,19 +33,22 @@ class _MobileRanking extends GetView<RankingController> {
           padding: const EdgeInsets.all(12),
           child: Obx(() => SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: RankingController.rankTypes.map((t) {
-                    final isSelected = controller.currentType.value == t['value'];
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: FilterChip(
-                        label: Text(t['label']!.tr),
-                        selected: isSelected,
-                        onSelected: (_) => controller.changeType(t['value']!),
-                        selectedColor: theme.colorScheme.primaryContainer,
-                      ),
-                    );
-                  }).toList(),
+                child: Material(
+                  color: Colors.transparent,
+                  child: Row(
+                    children: RankingController.rankTypes.map((t) {
+                      final isSelected = controller.currentType.value == t['value'];
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: FilterChip(
+                          label: Text(t['label']!.tr),
+                          selected: isSelected,
+                          onSelected: (_) => controller.changeType(t['value']!),
+                          selectedColor: theme.colorScheme.primaryContainer,
+                        ),
+                      );
+                    }).toList(),
+                  ),
                 ),
               )),
         ),
@@ -118,19 +121,22 @@ class _DesktopRanking extends GetView<RankingController> {
           const SizedBox(height: 12),
           Obx(() => SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: RankingController.rankTypes.map((t) {
-                    final isSelected =
-                        controller.currentType.value == t['value'];
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: FilterChip(
-                        label: Text(t['label']!.tr),
-                        selected: isSelected,
-                        onSelected: (_) => controller.changeType(t['value']!),
-                      ),
-                    );
-                  }).toList(),
+                child: Material(
+                  color: Colors.transparent,
+                  child: Row(
+                    children: RankingController.rankTypes.map((t) {
+                      final isSelected =
+                          controller.currentType.value == t['value'];
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: FilterChip(
+                          label: Text(t['label']!.tr),
+                          selected: isSelected,
+                          onSelected: (_) => controller.changeType(t['value']!),
+                        ),
+                      );
+                    }).toList(),
+                  ),
                 ),
               )),
           const SizedBox(height: 16),
@@ -164,25 +170,28 @@ class _RankingSearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return TextField(
-      decoration: InputDecoration(
-        hintText: 'search'.tr,
-        prefixIcon: const Icon(Icons.search),
-        filled: true,
-        fillColor: theme.colorScheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(28),
-          borderSide: BorderSide.none,
+    return Material(
+      color: Colors.transparent,
+      child: TextField(
+        decoration: InputDecoration(
+          hintText: 'search'.tr,
+          prefixIcon: const Icon(Icons.search),
+          filled: true,
+          fillColor: theme.colorScheme.surfaceContainerHighest,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(28),
+            borderSide: BorderSide.none,
+          ),
+          contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
         ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+        readOnly: true,
+        onTap: () {
+          showSearch(
+            context: context,
+            delegate: _AppSearchDelegate(),
+          );
+        },
       ),
-      readOnly: true,
-      onTap: () {
-        showSearch(
-          context: context,
-          delegate: _AppSearchDelegate(),
-        );
-      },
     );
   }
 }

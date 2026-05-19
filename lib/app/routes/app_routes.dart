@@ -120,8 +120,7 @@ class _DesktopNavigation extends StatelessWidget {
         labelType: NavigationRailLabelType.all,
         leading: Padding(
           padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Icon(Icons.apps, size: 32,
-              color: Theme.of(context).colorScheme.primary),
+          child: Image.asset('assets/logo.png', width: 32, height: 32),
         ),
         destinations: const [
           NavigationRailDestination(
